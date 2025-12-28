@@ -77,7 +77,7 @@ import { SarvamAIClient } from "sarvamai";
 
 export async function SarvamSpeach(longtext: string): Promise<Uint8Array> {
   const client = new SarvamAIClient({
-    apiSubscriptionKey: "sk_15yvqboy_AAFgnXeEbS0qIr1KDAs8Awn8",
+    apiSubscriptionKey: "",
   });
 
   const socket = await client.textToSpeechStreaming.connect({
