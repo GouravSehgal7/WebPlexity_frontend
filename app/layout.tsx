@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import "./globals.css";
+import { AppSidebar } from "@/components/app-sidebar";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,8 +30,24 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+
+      <SidebarProvider>
+        <div className="flex h-screen w-screen">
+        {/* <AppSidebar />   */}
+        <main className="flex-1 h-full w-full overflow-auto">
+          <div className="absolute top-4 left-4 z-50">
+            <SidebarTrigger className=" text-white z-10"/>
+          </div>
+          {children}
+        </main>
+        </div>
+      </SidebarProvider>
       </body>
     </html>
   );
 }
+
+
+
+
+// sk_adb6f9e8affc0a4d6d4b46fa5c4bfe535c5ff5e2f76f7dad  elavenlabs api key
